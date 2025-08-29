@@ -1,0 +1,183 @@
+/* outfit-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./assets/local-fonts/outfit-v14-latin-regular.woff2")
+    format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* outfit-600 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  src: url("./assets/local-fonts/outfit-v14-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* outfit-700 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 700;
+  src: url("./assets/local-fonts/outfit-v14-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* young-serif-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Young Serif";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./assets/local-fonts/young-serif-v2-latin-regular.woff2")
+    format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+:root {
+  --c-white: hsl(0, 0%, 100%);
+  --c-stone-100: hsl(30, 54%, 90%);
+  --c-stone-150: hsl(30, 18%, 87%);
+  --c-stone-600: hsl(30, 10%, 34%);
+  --c-stone-900: hsl(24, 5%, 18%);
+  --c-brown-800: hsl(14, 45%, 36%);
+  --c-rose-800: hsl(332, 51%, 32%);
+  --c-rose-50: hsl(330, 100%, 98%);
+  --color-background: var(--c-stone-100);
+  --color-background-recipe: var(--c-white);
+  --color-headline-dark: var(--c-stone-900);
+  --color-headline-brown: var(--c-brown-800);
+  --color-paragraph-grey: var(--c-stone-600);
+  --color-prep-headline: var(--c-rose-800);
+  --color-prep-background: var(--c-rose-50);
+  --color-section-bottom-border: var(--c-stone-150);
+  --color-table-bottom-border: var(--c-stone-150);
+  --ff-sans-serif: "Outfit", sans-serif;
+  --ff-serif: "Young Serif", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--color-background);
+  margin: 0;
+  font-family: var(--ff-sans-serif);
+  /* padding-bottom: 50vh; */
+}
+h1,
+h2 {
+  font-family: var(--ff-serif);
+  margin: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  @media (width >= 68.75rem) {
+    font-size: 3.25rem;
+  }
+  color: var(--color-headline-dark);
+}
+h2 {
+  color: var(--color-headline-brown);
+}
+p,
+ul li,
+ol li {
+  color: var(--color-paragraph-grey);
+  line-height: 2;
+  padding-inline-start: 10px;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  padding-inline-start: 18px;
+  padding-inline-end: 30px;
+}
+section {
+  padding-block-end: 40px;
+}
+section.introduction {
+  padding-block-end: 0px;
+}
+
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  tr {
+    border-bottom: 1px solid var(--color-table-bottom-border);
+  }
+  th,
+  td {
+    padding-block: 14px;
+  }
+  th {
+    padding-inline-start: 30px;
+    font-weight: 400;
+  }
+  td {
+    font-weight: 700;
+    color: var(--color-headline-brown);
+  }
+}
+
+section li::marker {
+  color: var(--color-headline-brown);
+}
+
+.bottom-border {
+  border-bottom: 1px solid var(--color-section-bottom-border);
+  margin-block-end: 35px;
+}
+.wrapper {
+  display: grid;
+  place-items: center;
+  /* 1100 px */
+  @media (width >= 68.75rem) {
+    padding-block: 8rem;
+  }
+}
+
+.recipe {
+  background-color: var(--color-background-recipe);
+  @media (width >= 68.75rem) {
+    max-width: 52rem;
+    border-radius: 12px;
+    padding: 40px;
+  }
+}
+
+.recipe__text {
+  @media (width <= 68.75rem) {
+    padding: 30px 35px;
+  }
+}
+
+.recipe__image-omelette {
+  @media (width >= 68.75rem) {
+    border-radius: 12px;
+    margin-block-end: 30px;
+  }
+}
+
+.prep {
+  background-color: var(--color-prep-background);
+  h2 {
+    color: var(--color-prep-headline);
+    font-family: var(--ff-sans-serif);
+  }
+  padding: 25px 20px;
+  border-radius: 15px;
+  margin-block-end: 30px;
+  li::marker {
+    font-size: 0.75rem;
+    color: var(--color-prep-headline);
+    content: "⌛";
+  }
+}
